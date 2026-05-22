@@ -15,7 +15,7 @@ swarm_client = Swarm(client)
 DB_FILE = "telco_market.db"
 TARGET_MODEL = "gpt-4o-mini"
 
-app = FastAPI(title="Global Telco Connect Enterprise API Backend")
+app = FastAPI(title="Enterprise API Backend")
 
 # --- 2. DATA VALIDATION SCHEMAS (PYDANTIC) ---
 class LoginRequest(BaseModel):
@@ -72,7 +72,7 @@ def db_lookup_customer(search_param):
 
 def db_create_servicenow_ticket(account_number, issue_type="Connectivity Issue"):
     ticket_id = f"INC-{random.randint(10000, 99999)}"
-    return f"Success: Created ServiceNow Ticket {ticket_id} for your connectivity issue."
+    return f"We have created a ServiceNow incident Ticket {ticket_id} for your connectivity issue."
 
 # --- 4. SWARM AGENT DEFINITIONS ---
 def transfer_to_technical(): return tech_agent
